@@ -206,8 +206,6 @@
         return;
       }
 
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.BasicShadowMap;
       renderer.domElement.tabIndex = 0;
@@ -218,6 +216,7 @@
         const height = Math.max(1, container.clientHeight);
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(width, height);
       }
 
@@ -463,6 +462,10 @@
       const startBtn = document.getElementById('start-btn');
       const hud = document.getElementById('hud');
       const touchControls = document.getElementById('touch-controls');
+      const preventTouchControlMenu = (event) => event.preventDefault();
+      touchControls.addEventListener('contextmenu', preventTouchControlMenu);
+      touchControls.addEventListener('selectstart', preventTouchControlMenu);
+      touchControls.addEventListener('dragstart', preventTouchControlMenu);
       const crosshair = document.getElementById('crosshair');
       const damageOverlay = document.getElementById('damage-overlay');
       const playerHpText = document.getElementById('player-hp-text');
@@ -1257,9 +1260,19 @@
 
       requestAnimationFrame(animate);
 
-      window.addEventListener('resize', () => {
+      const handleViewportResize = () => {
         resizeRenderer();
         updateOrientationPrompt();
-      });
-      window.addEventListener('orientationchange', updateOrientationPrompt);
+      };
+      window.addEventListener('resize', handleViewportResize);
+      window.addEventListener('orientationchange', handleViewportResize);
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', handleViewportResize);
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const containerResizeObserver = new ResizeObserver(resizeRenderer);
+        containerResizeObserver.observe(container);
+      }
     }
