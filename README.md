@@ -16,7 +16,7 @@ Open `index.html` in a browser. Internet access is required to load Three.js fro
 ## Controls
 
 - Desktop: `W A S D` to move, mouse to aim, left-click to shoot, `P` or `Esc` to pause.
-- Mobile: drag the game area to aim; use the on-screen buttons to move, shoot, and pause.
+- Mobile: rotate your phone to landscape. Drag inside the framed arena to aim; use the arrow pad to move, FIRE to shoot, and PAUSE in the upper-left.
 
 ## Game options
 
